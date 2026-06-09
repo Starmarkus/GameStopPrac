@@ -1,0 +1,76 @@
+﻿@using Microsoft.AspNetCore.Http
+@model GameStop.Models.Game
+
+@{
+    ViewData["Title"] = Model.Title;
+    var username = Context.Session.GetString("Username");
+    var roleName = Context.Session.GetString("RoleName");
+}
+
+<div class="container mt-4">
+    <a asp-controller="Games" asp-action="Index" class="btn btn-secondary mb-3">
+        Back to Games
+    </a>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h2>@Model.Title</h2>
+        </div>
+
+        <div class="card-body">
+            @if (!string.IsNullOrWhiteSpace(Model.CoverImageUrl))
+            {
+                <img src="@Model.CoverImageUrl"
+                     alt="@Model.Title"
+                     style="max-width: 250px;"
+                     class="img-thumbnail mb-3" />
+            }
+            else
+            {
+                <div class="alert alert-secondary">
+                    No cover image uploaded yet.
+                </div>
+            }
+
+            <p><strong>Genre:</strong> @Model.Genre</p>
+            <p><strong>Platform:</strong> @Model.Platform</p>
+            <p><strong>Price:</strong> R @Model.Price</p>
+            <p><strong>Stock Quantity:</strong> @Model.Inventory?.StockQuantity</p>
+            <p><strong>Reorder Level:</strong> @Model.Inventory?.ReorderLevel</p>
+            <p><strong>Last Updated:</strong> @Model.Inventory?.LastUpdated</p>
+
+            @if (string.IsNullOrWhiteSpace(username))
+            {
+                <a asp-controller="Auth" asp-action="Login" class="btn btn-primary">
+                    Login to Buy
+                </a>
+            }
+            else
+            {
+                <form asp-controller="Orders" asp-action="Buy" method="post" class="d-inline">
+                    <input type="hidden" name="gameId" value="@Model.GameId" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn btn-success">
+                        Add to Cart / Buy
+                    </button>
+                </form>
+            }
+
+            @if (roleName == "Admin")
+            {
+                <a asp-controller="Admin" asp-action="CreateGame" class="btn btn-outline-primary ms-2">
+                    Add New Game
+                </a>
+
+                <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-dark ms-2">
+                    Admin Dashboard
+                </a>
+            }
+        </div>
+    </div>
+</div>

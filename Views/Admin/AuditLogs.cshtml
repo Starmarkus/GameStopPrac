@@ -1,0 +1,40 @@
+﻿@model IEnumerable<GameStop.ViewModels.AuditLogViewModel>
+
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+
+<div class="container mt-4">
+    <h1>Azure Table Storage Audit Logs</h1>
+
+    <p class="text-muted">
+        These logs are stored in Azure Table Storage and record system events such as image uploads, order queueing, and queue processing.
+    </p>
+
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-secondary mb-3">
+        Back to Admin Dashboard
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Action</th>
+                <th>Details</th>
+                <th>Created At</th>
+                <th>Partition Key</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td>@log.Action</td>
+                    <td>@log.Details</td>
+                    <td>@log.CreatedAt</td>
+                    <td>@log.PartitionKey</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

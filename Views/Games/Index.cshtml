@@ -1,0 +1,100 @@
+﻿@using Microsoft.AspNetCore.Http
+@model IEnumerable<GameStop.Models.Game>
+
+@{
+    ViewData["Title"] = "GameStop Inventory";
+    var username = Context.Session.GetString("Username");
+    var roleName = Context.Session.GetString("RoleName");
+}
+
+<div class="container mt-4">
+    <h1>GameStop Online Inventory</h1>
+
+    <p class="text-muted">
+        This MVC application is hosted on Azure App Service and retrieves game inventory from Azure SQL Database.
+    </p>
+
+    <div class="mb-3">
+        @if (string.IsNullOrWhiteSpace(username))
+        {
+            <a asp-controller="Auth" asp-action="Login" class="btn btn-primary">Login</a>
+        }
+        else
+        {
+            <span class="badge bg-info text-dark">Logged in as @username (@roleName)</span>
+            <a asp-controller="Auth" asp-action="Logout" class="btn btn-outline-secondary ms-2">Logout</a>
+        }
+
+        @if (roleName == "Admin")
+        {
+            <a asp-controller="Admin" asp-action="CreateGame" class="btn btn-success ms-2">Add New Game</a>
+            <a asp-controller="Admin" asp-action="Index" class="btn btn-dark ms-2">Admin Dashboard</a>
+        }
+    </div>
+
+    <div class="alert alert-info">
+        Data source: Azure SQL Database | Storage: Azure Blob, Table, and Queue Storage
+    </div>
+
+    <table class="table table-bordered table-striped mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Platform</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Reorder Level</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var game in Model)
+            {
+                var stock = game.Inventory?.StockQuantity ?? 0;
+                var reorder = game.Inventory?.ReorderLevel ?? 0;
+                var status = stock <= reorder ? "Low Stock" : "Available";
+
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(game.CoverImageUrl))
+                        {
+                            <img src="@game.CoverImageUrl" alt="@game.Title" style="width: 60px; height: 80px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No image</span>
+                        }
+                    </td>
+                    <td>@game.Title</td>
+                    <td>@game.Genre</td>
+                    <td>@game.Platform</td>
+                    <td>R @game.Price</td>
+                    <td>@stock</td>
+                    <td>@reorder</td>
+                    <td>
+                        @if (status == "Low Stock")
+                        {
+                            <span class="badge bg-warning text-dark">Low Stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-primary btn-sm"
+                           asp-controller="Games"
+                           asp-action="Details"
+                           asp-route-id="@game.GameId">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

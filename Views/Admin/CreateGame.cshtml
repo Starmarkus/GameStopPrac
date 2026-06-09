@@ -1,0 +1,51 @@
+﻿@model GameStop.ViewModels.AddGameViewModel
+
+@{
+    ViewData["Title"] = "Add Game";
+}
+
+<div class="container mt-4">
+    <h1>Add New Game</h1>
+
+    <form asp-action="CreateGame" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Genre" class="form-label"></label>
+            <input asp-for="Genre" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Platform" class="form-label"></label>
+            <input asp-for="Platform" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockQuantity" class="form-label"></label>
+            <input asp-for="StockQuantity" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ReorderLevel" class="form-label"></label>
+            <input asp-for="ReorderLevel" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CoverImage" class="form-label">Game cover image</label>
+            <input asp-for="CoverImage" type="file" class="form-control" accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create Game</button>
+        <a asp-controller="Games" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,67 @@
+﻿@model IEnumerable<GameStop.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container mt-4">
+    <h1>My Orders</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <p class="text-muted">
+        Orders are placed into Azure Queue Storage first. The admin processing action simulates the queue-triggered Azure Function that finalises the order and updates inventory.
+    </p>
+
+    <a asp-controller="Games" asp-action="Index" class="btn btn-secondary mb-3">
+        Back to Games
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Items</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>
+                        @if (order.OrderStatus == "Queued")
+                        {
+                            <span class="badge bg-warning text-dark">Queued</span>
+                        }
+                        else if (order.OrderStatus == "Processed")
+                        {
+                            <span class="badge bg-success">Processed</span>
+                        }
+                        else if (order.OrderStatus == "OutOfStock")
+                        {
+                            <span class="badge bg-danger">Out of Stock</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">@order.OrderStatus</span>
+                        }
+                    </td>
+                    <td>@order.CreatedAt</td>
+                    <td>
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <div>@item.Game?.Title x @item.Quantity — R @item.UnitPrice</div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

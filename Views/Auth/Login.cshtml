@@ -1,0 +1,31 @@
+﻿@model GameStop.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <h1>GameStop Login</h1>
+
+    <div class="alert alert-info">
+        Demo users: <br />
+        Admin: <strong>admin / Admin123!</strong><br />
+        Customer: <strong>customer1 / Customer123!</strong>
+    </div>
+
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Username" class="form-label"></label>
+            <input asp-for="Username" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+</div>

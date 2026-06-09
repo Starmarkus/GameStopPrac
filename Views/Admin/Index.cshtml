@@ -1,0 +1,54 @@
+﻿@model IEnumerable<GameStop.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h1>Admin Dashboard</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <p>
+        This page simulates the queue-triggered Azure Function by reading order messages from Azure Queue Storage and updating inventory in Azure SQL Database.
+    </p>
+
+    <form asp-action="ProcessQueue" method="post" class="mb-3">
+        <button type="submit" class="btn btn-danger">Process Queue Messages</button>
+    </form>
+
+    <a asp-action="CreateGame" class="btn btn-primary mb-3">Add New Game</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Items</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    <td>@order.Username</td>
+                    <td>@order.OrderStatus</td>
+                    <td>@order.CreatedAt</td>
+                    <td>
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <div>@item.Game?.Title x @item.Quantity</div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
